@@ -42,3 +42,21 @@ if [ -d "${HOME}/go/bin" ]; then
     PATH="${HOME}/go/bin:${PATH}"
   fi
 fi
+
+if [ -d "${HOME}/.local/lib" ]; then
+  if [[ ! ${PATH} =~ "${HOME}/.local/lib" ]]; then
+    LD_LIBRARY_PATH="${HOME}/.local/lib:${LD_LIBRARY_PATH}"
+  fi
+fi
+
+if [ -d "${HOME}/.local/rust/bin" ]; then
+  if [[ ! ${PATH} =~ "${HOME}/.local/rust/bin" ]]; then
+    PATH="${HOME}/.local/rust/bin:${PATH}"
+  fi
+fi
+
+if [ -d "${HOME}/.local/rust/lib" ]; then
+  if [[ ! ${PATH} =~ "${HOME}/.local/rust/lib" ]]; then
+    LD_LIBRARY_PATH="${HOME}/.local/rust/lib:${LD_LIBRARY_PATH}"
+  fi
+fi
